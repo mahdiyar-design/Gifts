@@ -4,13 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Birthday Surprise 🎁</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>HBD🎂</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -18,826 +16,528 @@
 }
 
 body {
-    font-family: 'Vazirmatn', sans-serif;
     min-height: 100vh;
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, #fce7f3, #ede9fe, #fbcfe8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
     overflow-x: hidden;
-    background:
-        radial-gradient(circle at 20% 20%, #713c91, transparent 35%),
-        radial-gradient(circle at 80% 80%, #a83278, transparent 35%),
-        linear-gradient(135deg, #180e2d, #301342, #461b50);
-    color: white;
 }
 
 .container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 20px;
-    position: relative;
-    z-index: 1;
-}
-
-.top-text {
+    width: 100%;
+    max-width: 650px;
     text-align: center;
-    margin-bottom: 65px;
 }
 
-.small-title {
-    color: #ffb6e1;
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: 700;
+h1 {
+    color: #a855a5;
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
-.top-text h1 {
-    font-size: clamp(22px, 5vw, 36px);
-    margin: 15px 0;
-    color: #fff0fb;
-}
-
-.top-text p {
-    color: #d8b8e9;
-    font-size: 14px;
-}
-
-/* Gift Box */
-
-.gift-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    perspective: 1000px;
+.subtitle {
+    color: #9d5a91;
+    margin-bottom: 35px;
 }
 
 .gift-box {
-    width: 260px;
-    height: 230px;
-    position: relative;
-    cursor: pointer;
+    background: rgba(255,255,255,.55);
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 30px;
+    padding: 35px 20px;
+    box-shadow: 0 15px 50px rgba(168,85,247,.15);
+    backdrop-filter: blur(15px);
 }
 
-.gift-body {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 165px;
-    background: linear-gradient(135deg, #ff77bc, #d83b91);
-    border-radius: 12px;
-    box-shadow: 0 15px 40px #0005;
-    z-index: 2;
+.gift-icon {
+    font-size: 85px;
+    margin-bottom: 20px;
+    animation: float 3s infinite ease-in-out;
 }
 
-.body-ribbon {
-    position: absolute;
-    width: 48px;
-    height: 100%;
-    background: linear-gradient(90deg, #ffe2f2, #ffb5d9);
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.body-front {
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #ffffff10, transparent, #00000012);
-}
-
-.gift-lid {
-    position: absolute;
-    width: 278px;
-    height: 55px;
-    background: linear-gradient(135deg, #ffacd6, #ee65ad);
-    border-radius: 10px;
-    top: 38px;
-    left: -9px;
-    z-index: 4;
-    transition: transform 1s ease;
-    transform-origin: left bottom;
-    box-shadow: 0 8px 20px #0004;
-}
-
-.lid-ribbon {
-    width: 48px;
-    height: 100%;
-    background: #fff0f8;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.lid-bow {
-    position: absolute;
-    width: 60px;
-    height: 35px;
-    top: -25px;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 9px solid #fff0f8;
-    border-radius: 50%;
-}
-
-.gift-box.open .gift-lid {
-    transform: translate(-15px, -100px) rotate(-25deg);
-}
-
-/* Envelopes */
-
-.gift-inside {
-    position: absolute;
-    top: 55px;
-    left: 0;
-    width: 100%;
-    height: 160px;
-    display: flex;
-    justify-content: center;
-    z-index: 3;
-    opacity: 0;
-    transition: 1s ease;
-    pointer-events: none;
-}
-
-.gift-box.open .gift-inside {
-    opacity: 1;
-    transform: translateY(-85px);
-    pointer-events: auto;
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 .envelopes {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 }
 
 .envelope {
-    border: 0;
-    width: 78px;
-    height: 100px;
-    border-radius: 9px;
-    background: linear-gradient(145deg, #fff4fc, #eac7f7);
-    color: #713e87;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
+    border: none;
+    border-radius: 20px;
+    padding: 20px 8px;
+    background: linear-gradient(145deg,#f9a8d4,#c4b5fd);
     cursor: pointer;
-    box-shadow: 0 8px 15px #0003;
     transition: .3s;
+    color: white;
     font-family: inherit;
-    position: relative;
+    box-shadow: 0 7px 18px rgba(168,85,247,.2);
 }
 
 .envelope:hover {
-    transform: translateY(-15px) rotate(-3deg);
-    box-shadow: 0 15px 25px #0005;
+    transform: translateY(-7px) scale(1.03);
 }
 
-.envelope-icon {
-    font-size: 30px;
+.envelope .emoji {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
 }
 
-.envelope-name {
-    font-size: 11px;
+.envelope span:last-child {
+    font-size: 13px;
     font-weight: 700;
 }
 
-.envelope-two {
-    background: linear-gradient(145deg, #ffe4f2, #ffc1df);
-    transform: translateY(-12px);
-}
-
-.envelope-two:hover {
-    transform: translateY(-25px);
-}
-
-.envelope-three {
-    background: linear-gradient(145deg, #f0ddff, #d9b8ff);
-}
-
-/* Hint */
-
-.open-hint {
-    margin-top: 40px;
-    color: #f9c8e8;
-    font-size: 14px;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    50% { opacity: .5; }
-}
-
-/* Modal */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    background: #12091de8;
-    backdrop-filter: blur(12px);
+.content {
     display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 20;
-    padding: 20px;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    width: 100%;
-    max-width: 390px;
-    background: linear-gradient(145deg, #fff0fa, #f0d9ff);
-    color: #51245f;
-    border-radius: 25px;
-    padding: 35px 25px;
-    position: relative;
-    text-align: center;
-    box-shadow: 0 20px 70px #0007;
+    margin-top: 25px;
+    background: white;
+    padding: 25px 18px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(168,85,247,.12);
     animation: appear .4s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: scale(.8);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from {opacity:0; transform:translateY(15px);}
+    to {opacity:1; transform:translateY(0);}
 }
 
-.close-modal {
-    position: absolute;
-    top: 10px;
-    left: 15px;
-    border: none;
-    background: transparent;
-    font-size: 30px;
-    color: #a04491;
-    cursor: pointer;
+.content h2 {
+    color: #a855a5;
+    margin-bottom: 12px;
 }
 
-/* Music */
-
-.music-icon {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.music-player h2,
-.surprise-message h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.music-description {
-    font-size: 13px;
-    color: #946c9c;
-}
-
-.song-info {
-    margin: 25px 0 15px;
-}
-
-.song-info span {
-    font-size: 11px;
-    color: #a66c9e;
-}
-
-.song-info h3 {
-    margin-top: 8px;
-}
-
-.progress-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-}
-
-#progress {
-    flex: 1;
-    accent-color: #c04a9c;
-    cursor: pointer;
-}
-
-.player-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    margin-top: 25px;
-}
-
-.player-controls button {
-    border: none;
-    background: transparent;
-    color: #9c3d91;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.player-controls .play-button {
-    width: 55px;
-    height: 55px;
-    background: linear-gradient(135deg, #e95fae, #a65ad5);
-    color: white;
-    border-radius: 50%;
-    font-size: 22px;
-}
-
-/* Surprise */
-
-.surprise-message {
-    display: none;
-}
-
-.surprise-message.show {
-    display: block;
-}
-
-.surprise-icon {
-    font-size: 65px;
-    margin-bottom: 15px;
-}
-
-.surprise-message p {
-    font-size: 17px;
-    font-weight: 700;
+.content p {
+    color: #8b5a83;
     line-height: 2;
-    margin: 15px 0;
-    color: #a43c91;
 }
 
-.surprise-message span {
+.close {
+    border: none;
+    background: #f3e8ff;
+    color: #9333a5;
+    padding: 9px 22px;
+    border-radius: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* MUSIC PLAYER */
+
+.player {
+    background: linear-gradient(145deg,#fdf2f8,#f5f3ff);
+    border-radius: 20px;
+    padding: 20px 15px;
+    margin-top: 15px;
+}
+
+.music-cover {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#ec4899,#8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    box-shadow: 0 8px 20px #c084fc66;
+}
+
+.song-title {
+    color: #9333a5;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.song-artist {
+    color: #a78bba;
     font-size: 13px;
-    color: #966a9f;
+    margin: 5px 0 15px;
 }
 
-footer {
-    position: absolute;
-    bottom: 15px;
-    color: #cba7dc;
+.progress {
+    width: 100%;
+    accent-color: #d946ef;
+    cursor: pointer;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    direction: ltr;
+    color: #a78bba;
     font-size: 11px;
+    margin-top: 5px;
 }
 
-.background-hearts {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 18px 0;
 }
 
-.heart {
-    position: absolute;
-    bottom: -30px;
-    color: #ffb4dc;
-    opacity: .3;
-    animation: floatUp 9s linear infinite;
+.controls button {
+    border: none;
+    cursor: pointer;
+    background: #e9d5ff;
+    color: #9333a5;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    font-size: 19px;
 }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+.controls .play {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg,#ec4899,#a855f7);
+    color: white;
+    font-size: 23px;
 }
 
-@media (max-width: 400px) {
-    .gift-box {
-        transform: scale(.9);
-    }
+.sentence {
+    background: white;
+    border: 1px solid #f0abfc;
+    padding: 15px 8px;
+    border-radius: 15px;
+    margin-top: 15px;
+    direction: ltr;
+    color: #c084fc;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 2;
+}
 
-    .top-text {
-        margin-bottom: 45px;
-    }
+.sentence span {
+    display: inline-block;
+    margin: 0 3px;
+    opacity: .25;
+    transition: .4s;
+}
+
+.sentence span.active {
+    opacity: 1;
+    color: #db2777;
+    transform: scale(1.08);
+}
+
+.final-message {
+    font-size: 22px;
+    color: #db2777;
+    font-weight: 800;
+    margin-top: 15px;
+    animation: appear .5s ease;
+}
+
+@media(max-width:450px) {
+    h1 { font-size: 24px; }
+    .gift-box { padding: 25px 12px; }
+    .envelopes { gap: 7px; }
+    .envelope { padding: 16px 5px; }
+    .envelope .emoji { font-size: 30px; }
+    .envelope span:last-child { font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="background-hearts" id="hearts"></div>
+<div class="container">
 
-<main class="container">
+    <h1>یه سورپرایز کوچولو برات دارم 💗</h1>
+    <p class="subtitle">سه تا پاکت منتظرن تا بازشون کنی...</p>
 
-    <div class="top-text">
-        <span class="small-title">A SPECIAL DAY ✨</span>
-        <h1>یه سورپرایز کوچولو برات دارم!</h1>
-        <p>این جعبه فقط برای تو آماده شده ❤️</p>
-    </div>
+    <div class="gift-box">
 
-    <section class="gift-section">
+        <div class="gift-icon">🎁</div>
 
-        <div class="gift-box" id="giftBox">
+        <div class="envelopes">
 
-            <div class="gift-lid">
-                <div class="lid-ribbon"></div>
-                <div class="lid-bow"></div>
-            </div>
+            <button class="envelope" onclick="openLetter()">
+                <span class="emoji">💌</span>
+                <span>یه نامه</span>
+            </button>
 
-            <div class="gift-body">
-                <div class="body-ribbon"></div>
-                <div class="body-front"></div>
-            </div>
+            <button class="envelope" onclick="openMusic()">
+                <span class="emoji">🎵</span>
+                <span>یه آهنگ</span>
+            </button>
 
-            <div class="gift-inside">
+            <button class="envelope" onclick="openSurprise()">
+                <span class="emoji">🎀</span>
+                <span>یه سورپرایز</span>
+            </button>
 
-                <div class="envelopes">
+        </div>
 
-                    <button class="envelope" data-action="letter">
-                        <span class="envelope-icon">💌</span>
-                        <span class="envelope-name">یه نامه</span>
-                    </button>
+        <!-- LETTER -->
+        <div class="content" id="letter">
+            <h2>یه نامه مخصوص تو 💌</h2>
+            <p>
+                این پاکت یه چیزی برات داره...
+                <br>
+                امیدوارم لبخند بیاد روی لبت 💗
+            </p>
 
-                    <button class="envelope envelope-two" data-action="music">
-                        <span class="envelope-icon">🎵</span>
-                        <span class="envelope-name">آهنگ‌ها</span>
-                    </button>
+            <button class="close" onclick="goToLetter()">
+                باز کردن نامه
+            </button>
+        </div>
 
-                    <button class="envelope envelope-three" data-action="surprise">
-                        <span class="envelope-icon">🎀</span>
-                        <span class="envelope-name">یه سورپرایز</span>
-                    </button>
+        <!-- MUSIC -->
+        <div class="content" id="music">
 
+            <h2>سه آهنگ، یه جمله 💗</h2>
+            <p>به ترتیب گوش بده تا جمله کامل بشه...</p>
+
+            <div class="player">
+
+                <div class="music-cover">🎧</div>
+
+                <div class="song-title" id="songTitle">Golden Hour</div>
+                <div class="song-artist" id="songArtist">JVKE</div>
+
+                <audio id="audio"></audio>
+
+                <input
+                    type="range"
+                    class="progress"
+                    id="progress"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
+                <div class="time">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <div class="controls">
+                    <button onclick="previousSong()">⏮</button>
+                    <button class="play" id="playBtn" onclick="togglePlay()">▶</button>
+                    <button onclick="nextSong()">⏭</button>
                 </div>
 
             </div>
 
+            <div class="sentence">
+                <span id="word1">You're</span>
+                <span id="word2">My</span>
+                <span id="word3">Favorite Person</span>
+            </div>
+
+            <div id="finalMessage"></div>
+
+            <button class="close" onclick="closeContents()">
+                بستن
+            </button>
+
         </div>
 
-        <div class="open-hint" id="openHint">
-            روی جعبه کلیک کن تا باز بشه 🎁
-        </div>
-
-    </section>
-
-    <footer>Made with ❤️ just for you</footer>
-
-</main>
-
-<!-- Modal -->
-
-<div class="modal" id="modal">
-
-    <div class="modal-content">
-
-        <button class="close-modal" id="closeModal">×</button>
-
-        <div class="music-player" id="musicPlayer">
-
-            <div class="music-icon">🎧</div>
-
-            <h2>یه مشت آهنگ برای تو ❤️</h2>
-
-            <p class="music-description">
-                امیدوارم از شنیدنشون لذت ببری!
+        <!-- SURPRISE -->
+        <div class="content" id="surprise">
+            <h2>یه چیزی مونده... 🎀</h2>
+            <p style="font-size:20px;font-weight:700;color:#db2777">
+                کادوی بعدی در تهران تحویل داده می‌شود 😁💗
             </p>
 
-            <div class="song-info">
-                <span id="songNumber">1 / 3</span>
-                <h3 id="songTitle">Song 1</h3>
-            </div>
+            <div style="font-size:45px;margin-top:15px">🎁🌸</div>
 
-            <audio id="audioPlayer" preload="metadata"></audio>
-
-            <div class="progress-container">
-                <span id="currentTime">0:00</span>
-                <input type="range" id="progress" value="0" min="0" max="100">
-                <span id="duration">0:00</span>
-            </div>
-
-            <div class="player-controls">
-                <button id="prevSong">⏮</button>
-                <button id="playPause" class="play-button">▶</button>
-                <button id="nextSong">⏭</button>
-            </div>
-
-        </div>
-
-        <div class="surprise-message" id="surpriseMessage">
-
-            <div class="surprise-icon">🎁</div>
-
-            <h2>یه خبر خوب دارم!</h2>
-
-            <p>کادو بعدی در تهران تحویل داده می‌شود 😁</p>
-
-            <span>پس باید منتظر بمونی! 💗</span>
-
+            <button class="close" onclick="closeContents()">
+                بستن
+            </button>
         </div>
 
     </div>
+
+    <p style="margin-top:20px;color:#a855a5;font-size:12px">
+        Made with love 💗
+    </p>
 
 </div>
 
 <script>
 
-// Elements
-
-const giftBox = document.getElementById("giftBox");
-const openHint = document.getElementById("openHint");
-
-const modal = document.getElementById("modal");
-const closeModal = document.getElementById("closeModal");
-
-const musicPlayer = document.getElementById("musicPlayer");
-const surpriseMessage = document.getElementById("surpriseMessage");
-
-const audioPlayer = document.getElementById("audioPlayer");
-
-const playPause = document.getElementById("playPause");
-const nextSong = document.getElementById("nextSong");
-const prevSong = document.getElementById("prevSong");
-
-const songTitle = document.getElementById("songTitle");
-const songNumber = document.getElementById("songNumber");
-
-const progress = document.getElementById("progress");
-const currentTime = document.getElementById("currentTime");
-const duration = document.getElementById("duration");
-
-// Playlist
-
 const songs = [
-    { title: "Song 1", src: "music/song1.mp3" },
-    { title: "Song 2", src: "music/song2.mp3" },
-    { title: "Song 3", src: "music/song3.mp3" }
+    {
+        title: "Golden Hour",
+        artist: "JVKE",
+        file: "golden-hour.mp3",
+        word: 1
+    },
+    {
+        title: "Lover",
+        artist: "Taylor Swift",
+        file: "lover.mp3",
+        word: 2
+    },
+    {
+        title: "Adore You",
+        artist: "Harry Styles",
+        file: "adore-you.mp3",
+        word: 3
+    }
 ];
 
 let currentSong = 0;
-let isPlaying = false;
 
-// Open Gift
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
 
-giftBox.addEventListener("click", function(e) {
-
-    if (e.target.closest(".envelope")) return;
-
-    if (!giftBox.classList.contains("open")) {
-
-        giftBox.classList.add("open");
-
-        openHint.textContent = "حالا یکی از پاکت‌ها رو انتخاب کن 💗";
-
-    }
-
-});
-
-// Envelope Clicks
-
-document.querySelectorAll(".envelope").forEach(envelope => {
-
-    envelope.addEventListener("click", function(e) {
-
-        e.stopPropagation();
-
-        const action = this.dataset.action;
-
-        if (action === "letter") {
-
-            window.open(
-                "https://mahdiyar-design.github.io/HBD/",
-                "_blank"
-            );
-
-        }
-
-        if (action === "music") {
-            openModal("music");
-        }
-
-        if (action === "surprise") {
-            openModal("surprise");
-        }
-
+function hideContents() {
+    document.querySelectorAll(".content").forEach(el => {
+        el.style.display = "none";
     });
-
-});
-
-// Modal
-
-function openModal(type) {
-
-    modal.classList.add("active");
-
-    musicPlayer.style.display = "none";
-    surpriseMessage.classList.remove("show");
-
-    if (type === "music") {
-        musicPlayer.style.display = "block";
-    }
-
-    if (type === "surprise") {
-        surpriseMessage.classList.add("show");
-    }
-
 }
 
-function closeCurrentModal() {
-
-    modal.classList.remove("active");
-
-    audioPlayer.pause();
-
-    isPlaying = false;
-    playPause.textContent = "▶";
-
+function closeContents() {
+    hideContents();
+    audio.pause();
+    playBtn.innerHTML = "▶";
 }
 
-closeModal.addEventListener("click", closeCurrentModal);
+function openLetter() {
+    closeContents();
+    document.getElementById("letter").style.display = "block";
+}
 
-modal.addEventListener("click", function(e) {
+function goToLetter() {
+    window.location.href = "https://mahdiyar-design.github.io/HBD/";
+}
 
-    if (e.target === modal) {
-        closeCurrentModal();
-    }
+function openMusic() {
+    hideContents();
+    document.getElementById("music").style.display = "block";
+    loadSong(currentSong);
+}
 
-});
-
-// Load Song
+function openSurprise() {
+    closeContents();
+    document.getElementById("surprise").style.display = "block";
+}
 
 function loadSong(index) {
 
     currentSong = index;
 
-    audioPlayer.src = songs[currentSong].src;
+    const song = songs[index];
 
-    songTitle.textContent = songs[currentSong].title;
+    audio.src = song.file;
 
-    songNumber.textContent =
-        `${currentSong + 1} / ${songs.length}`;
+    document.getElementById("songTitle").innerText = song.title;
+    document.getElementById("songArtist").innerText = song.artist;
+
+    playBtn.innerHTML = "▶";
 
     progress.value = 0;
 
-    currentTime.textContent = "0:00";
-    duration.textContent = "0:00";
+    document.getElementById("finalMessage").innerHTML = "";
 
+    updateSentence();
 }
 
-// Play
+function togglePlay() {
 
-async function playSong() {
-
-    try {
-
-        await audioPlayer.play();
-
-        isPlaying = true;
-        playPause.textContent = "Ⅱ";
-
-    } catch (error) {
-
-        isPlaying = false;
-        playPause.textContent = "▶";
-
-        alert("فایل آهنگ پیدا نشد یا امکان پخش آن وجود ندارد!");
-
-    }
-
-}
-
-// Pause
-
-function pauseSong() {
-
-    audioPlayer.pause();
-
-    isPlaying = false;
-
-    playPause.textContent = "▶";
-
-}
-
-// Play / Pause
-
-playPause.addEventListener("click", function() {
-
-    if (isPlaying) {
-        pauseSong();
+    if (audio.paused) {
+        audio.play().then(() => {
+            playBtn.innerHTML = "❚❚";
+        }).catch(() => {
+            alert("فایل آهنگ پیدا نشد یا قابل پخش نیست. اسم فایل‌ها را بررسی کن.");
+        });
     } else {
-        playSong();
+        audio.pause();
+        playBtn.innerHTML = "▶";
     }
-
-});
-
-// Next
-
-function nextTrack() {
-
-    let next = (currentSong + 1) % songs.length;
-
-    loadSong(next);
-
-    playSong();
-
 }
 
-nextSong.addEventListener("click", nextTrack);
-
-// Previous
-
-function previousTrack() {
-
-    let previous =
-        (currentSong - 1 + songs.length) % songs.length;
-
-    loadSong(previous);
-
-    playSong();
-
+function nextSong() {
+    currentSong = (currentSong + 1) % songs.length;
+    loadSong(currentSong);
+    audio.play().then(() => {
+        playBtn.innerHTML = "❚❚";
+    }).catch(() => {
+        playBtn.innerHTML = "▶";
+    });
 }
 
-prevSong.addEventListener("click", previousTrack);
+function previousSong() {
+    currentSong = (currentSong - 1 + songs.length) % songs.length;
+    loadSong(currentSong);
+    audio.play().then(() => {
+        playBtn.innerHTML = "❚❚";
+    }).catch(() => {
+        playBtn.innerHTML = "▶";
+    });
+}
 
-// Ended
+function updateSentence() {
 
-audioPlayer.addEventListener("ended", nextTrack);
+    document.querySelectorAll(".sentence span").forEach(el => {
+        el.classList.remove("active");
+    });
 
-// Format Time
+    for (let i = 0; i <= currentSong; i++) {
+        document.getElementById("word" + (i + 1)).classList.add("active");
+    }
+}
 
 function formatTime(seconds) {
+    if (!isFinite(seconds)) return "0:00";
 
-    if (!Number.isFinite(seconds)) return "0:00";
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
 
-    const minutes = Math.floor(seconds / 60);
-
-    const remainingSeconds =
-        Math.floor(seconds % 60).toString().padStart(2, "0");
-
-    return `${minutes}:${remainingSeconds}`;
-
+    return min + ":" + String(sec).padStart(2, "0");
 }
 
-// Progress
+audio.addEventListener("timeupdate", () => {
 
-audioPlayer.addEventListener("timeupdate", function() {
+    if (audio.duration) {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+    }
 
-    if (!audioPlayer.duration) return;
-
-    progress.value =
-        (audioPlayer.currentTime / audioPlayer.duration) * 100;
-
-    currentTime.textContent =
-        formatTime(audioPlayer.currentTime);
-
+    document.getElementById("currentTime").innerText =
+        formatTime(audio.currentTime);
 });
 
-// Duration
-
-audioPlayer.addEventListener("loadedmetadata", function() {
-
-    duration.textContent =
-        formatTime(audioPlayer.duration);
-
+audio.addEventListener("loadedmetadata", () => {
+    document.getElementById("duration").innerText =
+        formatTime(audio.duration);
 });
 
-// Seek
-
-progress.addEventListener("input", function() {
-
-    if (!audioPlayer.duration) return;
-
-    audioPlayer.currentTime =
-        (progress.value / 100) * audioPlayer.duration;
-
+progress.addEventListener("input", () => {
+    if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    }
 });
 
-// Hearts
+audio.addEventListener("ended", () => {
 
-const hearts = document.getElementById("hearts");
+    if (currentSong < songs.length - 1) {
+        nextSong();
+    } else {
+        playBtn.innerHTML = "▶";
 
-for (let i = 0; i < 20; i++) {
+        document.getElementById("finalMessage").innerHTML =
+            '<div class="final-message">You’re My Favorite Person 💗🥹</div>';
+    }
 
-    const heart = document.createElement("span");
-
-    heart.classList.add("heart");
-
-    heart.textContent = "♥";
-
-    heart.style.left = Math.random() * 100 + "%";
-
-    heart.style.animationDelay =
-        Math.random() * 8 + "s";
-
-    heart.style.fontSize =
-        (12 + Math.random() * 20) + "px";
-
-    hearts.appendChild(heart);
-
-}
-
-// Initial Song
-
-loadSong(0);
+});
 
 </script>
 
