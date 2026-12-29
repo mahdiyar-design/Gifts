@@ -4,33 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Gift 💗</title>
+<title>HBD🎂</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     font-family: 'Vazirmatn', sans-serif;
     min-height: 100vh;
-    background: linear-gradient(135deg,#f9c5e5,#d8b8ff,#b9a2ff);
-    color: #51245f;
+    background: linear-gradient(135deg,#ffd8ec,#e4caff,#c9c4ff);
+    color: #633d79;
     overflow-x: hidden;
 }
 
 button {
     font-family: inherit;
-    cursor: pointer;
     border: none;
+    cursor: pointer;
 }
 
 .container {
-    width: 100%;
     max-width: 900px;
     margin: auto;
     padding: 35px 18px;
@@ -39,21 +38,20 @@ button {
 
 h1 {
     font-size: clamp(25px,5vw,38px);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #80518b;
+    color: #926b9f;
     margin-bottom: 30px;
 }
 
 .gift-box {
-    width: 100%;
     max-width: 550px;
     margin: 35px auto;
     padding: 25px;
-    background: rgba(255,255,255,.4);
-    border: 2px solid rgba(255,255,255,.6);
+    background: #ffffff55;
+    border: 2px solid #ffffff99;
     border-radius: 30px;
     box-shadow: 0 15px 40px #8e58a633;
 }
@@ -80,10 +78,10 @@ h1 {
 }
 
 .envelope:hover {
-    transform: translateY(-8px) scale(1.03);
+    transform: translateY(-8px);
 }
 
-.envelope .emoji {
+.emoji {
     font-size: 38px;
 }
 
@@ -93,9 +91,9 @@ h1 {
 
 .panel {
     display: none;
-    max-width: 600px;
+    max-width: 650px;
     margin: 25px auto;
-    background: rgba(255,255,255,.85);
+    background: #ffffffdf;
     padding: 25px 20px;
     border-radius: 25px;
     box-shadow: 0 15px 35px #8e58a633;
@@ -103,8 +101,8 @@ h1 {
 }
 
 @keyframes appear {
-    from {opacity:0; transform:translateY(15px);}
-    to {opacity:1; transform:translateY(0);}
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
 }
 
 .back-btn {
@@ -130,125 +128,214 @@ h1 {
     font-size: 15px;
 }
 
-.game-title {
-    font-size: 25px;
-    margin-bottom: 10px;
+/* دنیای حیوانات */
+
+.pet-world {
+    margin-top: 22px;
+    padding: 20px 12px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 15% 15%,#fff8ff 0 5px,transparent 6px),
+        radial-gradient(circle at 85% 20%,#fff8ff 0 4px,transparent 5px),
+        linear-gradient(145deg,#f9dafa,#e2d4ff,#d6e0ff);
+    border: 2px solid white;
+    overflow: hidden;
+    position: relative;
 }
 
-.progress {
+.pet-world h2 {
+    color: #a44eae;
+    font-size: 24px;
+}
+
+.pet-world .description {
+    font-size: 13px;
+    color: #916da2;
+    margin-top: 6px;
+}
+
+.pet-area {
+    min-height: 240px;
     display: flex;
-    direction: ltr;
-    gap: 6px;
-    margin: 22px 0;
-}
-
-.progress span {
-    flex: 1;
-    height: 8px;
-    background: #ead9f2;
-    border-radius: 10px;
-}
-
-.progress span.done {
-    background: #c16be0;
-}
-
-.sentence {
-    direction: ltr;
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 7px;
-    margin: 22px 0;
+    align-items: center;
+    gap: 15px;
+    position: relative;
 }
 
-.word {
-    background: #f0e2f7;
-    color: #a17aa9;
-    border-radius: 12px;
-    padding: 9px 12px;
+.pet {
+    width: 145px;
+    height: 170px;
+    border-radius: 45% 45% 35% 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+}
+
+.pet:hover {
+    transform: translateY(-8px) rotate(-3deg);
+}
+
+.dog {
+    background: linear-gradient(145deg,#fff0ce,#ffc9a9);
+    box-shadow: 0 12px 25px #d98d8d44;
+}
+
+.cat {
+    background: linear-gradient(145deg,#f0d7ff,#d6c1ff);
+    box-shadow: 0 12px 25px #9971d344;
+}
+
+.pet-face {
+    font-size: 78px;
+    line-height: 1.4;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.cat .pet-face {
+    animation-delay: .4s;
+}
+
+@keyframes bounce {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-9px);}
+}
+
+.pet-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #8b568d;
+}
+
+.pet-speech {
+    position: absolute;
+    top: 8px;
+    background: white;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    box-shadow: 0 4px 12px #9b6aaa33;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .3s;
+    pointer-events: none;
+}
+
+.pet-speech.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pet-actions {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.action-btn {
+    padding: 13px 5px;
+    border-radius: 15px;
+    background: white;
+    color: #88518f;
     font-weight: 800;
     font-size: 13px;
-    min-width: 55px;
-}
-
-.word.active {
-    background: #d78be7;
-    color: white;
-}
-
-.word.completed {
-    background: #b96ed4;
-    color: white;
-}
-
-.question {
-    font-weight: 800;
-    font-size: 17px;
-    margin: 22px 0;
-}
-
-.options {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 10px;
-}
-
-.option {
-    padding: 14px 8px;
-    background: #f6e8fa;
-    border: 2px solid transparent;
-    border-radius: 15px;
-    color: #663b78;
-    font-weight: 600;
+    box-shadow: 0 5px 12px #9c68a322;
     transition: .2s;
 }
 
-.option:hover {
-    background: #ead0f5;
-    transform: scale(1.02);
+.action-btn:hover {
+    transform: translateY(-4px);
+    background: #fff0fb;
 }
 
-.option.correct {
-    background: #d5f3df;
-    border-color: #75c995;
+.action-btn span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
 }
 
-.option.wrong {
-    background: #ffe0e8;
-    border-color: #e99aaa;
+.pet-status {
+    margin-top: 18px;
+    background: #ffffffa8;
+    border-radius: 15px;
+    padding: 12px;
+    font-size: 13px;
 }
 
-.feedback {
-    min-height: 28px;
-    margin-top: 15px;
+.heart-count {
+    color: #d65b9e;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.progress-bg {
+    height: 9px;
+    background: #ead9f2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#d86fce,#a875eb);
+    transition: .4s;
+    border-radius: 20px;
+}
+
+.message {
+    min-height: 30px;
+    color: #a04f9f;
+    font-size: 13px;
+    margin-top: 12px;
     font-weight: 600;
-    font-size: 14px;
 }
 
-.final-message {
+.final-reveal {
     display: none;
+    margin-top: 22px;
+    padding: 20px 12px;
+    background: linear-gradient(135deg,#ffe5f3,#eee0ff);
+    border-radius: 20px;
     animation: appear .8s ease;
 }
 
-.final-message h2 {
+.final-reveal .big-pets {
+    font-size: 60px;
+}
+
+.final-reveal h2 {
     direction: ltr;
-    color: #c34ba8;
-    font-size: clamp(25px,6vw,40px);
-    margin: 20px 0;
+    color: #c04fa7;
+    font-size: clamp(23px,6vw,35px);
+    margin: 15px 0;
 }
 
-.final-message p {
+.final-reveal p {
     line-height: 2.2;
+    font-size: 14px;
 }
 
-.hidden {
-    display: none !important;
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp 2s ease-out forwards;
+    z-index: 20;
 }
 
-#confetti {
-    font-size: 35px;
-    margin: 15px;
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh) rotate(30deg);
+        opacity: 0;
+    }
 }
 
 footer {
@@ -264,6 +351,10 @@ footer {
     .envelope .emoji {font-size: 30px;}
     .envelope strong {font-size: 11px;}
     .panel {padding: 22px 14px;}
+    .pet {width: 125px;height: 155px;}
+    .pet-face {font-size: 65px;}
+    .pet-area {gap: 8px;}
+    .action-btn {font-size: 11px;}
 }
 </style>
 </head>
@@ -280,12 +371,12 @@ footer {
 
             <button class="envelope" onclick="openLetter()">
                 <span class="emoji">💌</span>
-                <strong>نامه من</strong>
+                <strong>کادو اول</strong>
             </button>
 
-            <button class="envelope" onclick="openGame()">
-                <span class="emoji">🎮</span>
-                <strong>یه بازی خاص</strong>
+            <button class="envelope" onclick="openPets()">
+                <span class="emoji">🐶</span>
+                <strong>دنیای پشمالوها</strong>
             </button>
 
             <button class="envelope" onclick="openSurprise()">
@@ -299,81 +390,134 @@ footer {
     <!-- نامه -->
     <div class="panel" id="letterPanel">
         <button class="back-btn" onclick="backHome()">برگشت ↩</button>
+
         <div class="letter">
-            <h2>یه نامه برای تو 💗</h2>
+            <h2>یه کادو برای تو 💗</h2>
             <br>
             یه چیزی برات آماده کردم که امیدوارم خوشت بیاد.
             <br>
             این پاکت فقط شروع ماجراست...
-            <br>
-            <br>
+            <br><br>
+
             <button class="play-btn"
                 onclick="window.open('https://mahdiyar-design.github.io/HBD/','_blank')">
-                باز کردن نامه 💌
+                باز کردن کادو 💌
             </button>
         </div>
     </div>
 
-    <!-- بازی -->
-    <div class="panel" id="gamePanel">
+    <!-- دنیای سگ و گربه -->
+    <div class="panel" id="petPanel">
 
         <button class="back-btn" onclick="backHome()">برگشت ↩</button>
 
-        <div id="gameArea">
+        <div class="pet-world">
 
-            <h2 class="game-title">Complete My Sentence 💗</h2>
-            <p>۵ مرحله رو رد کن تا جمله مخفی کامل بشه!</p>
-
-            <div class="sentence" id="sentence">
-                <span class="word active">YOU'RE</span>
-                <span class="word">MY</span>
-                <span class="word">FAVORITE</span>
-                <span class="word">PERSON</span>
-            </div>
-
-            <div class="progress" id="progress">
-                <span></span><span></span><span></span><span></span><span></span>
-            </div>
-
-            <div id="stageInfo"></div>
-
-            <div class="question" id="question"></div>
-
-            <div class="options" id="options"></div>
-
-            <div class="feedback" id="feedback"></div>
-
-        </div>
-
-        <div class="final-message" id="finalMessage">
-            <div id="confetti">🎉💗🎉</div>
-            <h2>You're My Favorite Person</h2>
-            <p>
-                تبریک می‌گم! بالاخره جمله کامل شد! 🥹
-                <br>
-                از بین تمام آدم‌های این دنیا،
-                خوشحالم که تو رو شناختم.
-                <br>
-                امیدوارم همیشه لبخند روی لبت باشه.
-                <br>
-                <strong>Happy Birthday! 🎂💗</strong>
+            <h2>دنیای کوچولوی پشمالوها 🐾</h2>
+            <p class="description">
+                این دوتا کوچولو منتظرن باهاشون بازی کنی!
             </p>
-            <button class="play-btn" onclick="backHome()">برگشت به جعبه 🎁</button>
-        </div>
 
+            <div class="pet-area">
+
+                <div class="pet dog" onclick="petReaction('dog')">
+                    <div class="pet-speech" id="dogSpeech">ووف ووف! 🐾</div>
+                    <div class="pet-face" id="dogFace">🐶</div>
+                    <div class="pet-name">کوکی</div>
+                </div>
+
+                <div class="pet cat" onclick="petReaction('cat')">
+                    <div class="pet-speech" id="catSpeech">میووو! 💜</div>
+                    <div class="pet-face" id="catFace">🐱</div>
+                    <div class="pet-name">موچی</div>
+                </div>
+
+            </div>
+
+            <p style="font-size:12px;color:#946e9e">
+                روی خودشون هم می‌تونی کلیک کنی! 👆
+            </p>
+
+            <div class="pet-actions">
+
+                <button class="action-btn" onclick="interact('feed')">
+                    <span>🦴</span>
+                    غذا دادن
+                </button>
+
+                <button class="action-btn" onclick="interact('love')">
+                    <span>💕</span>
+                    نوازش کردن
+                </button>
+
+                <button class="action-btn" onclick="interact('play')">
+                    <span>🧶</span>
+                    بازی کردن
+                </button>
+
+            </div>
+
+            <div class="pet-status">
+                <div>
+                    قلب‌هایی که جمع کردی:
+                    <span class="heart-count" id="heartCount">۰</span>
+                    💗
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p id="statusText" style="margin-top:8px">
+                    کوچولوها رو خوشحال کن تا سورپرایز باز بشه!
+                </p>
+            </div>
+
+            <div class="message" id="petMessage">
+                یکی از کارها رو انتخاب کن 🥰
+            </div>
+
+            <div class="final-reveal" id="finalReveal">
+                <div class="big-pets">🐶💗🐱</div>
+
+                <h2>You're My Favorite Person</h2>
+
+                <p>
+                    این دوتا کوچولو یه چیزی برات دارن...
+                    <br>
+                    از بین تمام آدم‌های دنیا،
+                    تو یکی از خاص‌ترین آدم‌هایی.
+                    <br>
+                    امیدوارم همیشه دلت شاد باشه
+                    و به تمام آرزوهات برسی.
+                    <br><br>
+                    <strong>Happy Birthday! 🎂💗</strong>
+                    <br>
+                    با کلی عشق از طرف دو تا کوچولوی پشمالو 🐾
+                </p>
+            </div>
+
+        </div>
     </div>
 
     <!-- سورپرایز -->
     <div class="panel" id="surprisePanel">
+
         <button class="back-btn" onclick="backHome()">برگشت ↩</button>
+
         <h2>یه سورپرایز دیگه مونده! 🎀</h2>
         <br>
+
         <p class="letter">
             کادوی بعدی در تهران تحویل داده می‌شه 😁🎁
             <br>
             پس فعلاً باید منتظر بمونی!
         </p>
-        <div style="font-size:50px;margin-top:20px">🎁💗</div>
+
+        <div style="font-size:50px;margin-top:20px">
+            🎁💗
+        </div>
+
     </div>
 
     <footer>Made with love 💗</footer>
@@ -382,60 +526,25 @@ footer {
 
 <script>
 
-const stages = [
-    {
-        word: "YOU'RE",
-        question: "کدوم قلب رو انتخاب می‌کنی؟ 💗",
-        options: ["💜 قلب بنفش","💗 قلب صورتی","💙 قلب آبی","❤️ قلب قرمز"],
-        answer: 1
-    },
-    {
-        word: "MY",
-        question: "کدوم یکی از اینا با بقیه فرق داره؟ 👀",
-        options: ["🌸","🌸","🌺","🌸"],
-        answer: 2
-    },
-    {
-        word: "FAVORITE",
-        question: "اگه قرار باشه یه آرزو کنی، کدوم رو انتخاب می‌کنی؟ ✨",
-        options: ["یه روز پر از خنده","یه روز بارونی","یه سفر هیجان‌انگیز","همه‌شون!"],
-        answer: 3
-    },
-    {
-        word: "PERSON",
-        question: "آخرین مرحله! کدوم گزینه خاص‌تره؟ 🥰",
-        options: ["تو","تو","تو","همه جواب‌ها!"],
-        answer: 3
-    },
-    {
-        word: "💗",
-        question: "حالا فقط یه انتخاب مونده... آماده‌ای؟",
-        options: ["بزن بریم! 🎁","صددرصد! 💗","آرههه! 😍","همیشه آماده‌ام!"],
-        answer: 0
-    }
-];
-
-let currentStage = 0;
-let locked = false;
-let advanceTimer;
-
 function hidePanels() {
     document.querySelectorAll(".panel").forEach(panel => {
         panel.style.display = "none";
     });
+
     document.getElementById("giftBox").style.display = "block";
 }
 
 function backHome() {
-    clearTimeout(advanceTimer);
     hidePanels();
 }
 
 function showPanel(id) {
     document.getElementById("giftBox").style.display = "none";
+
     document.querySelectorAll(".panel").forEach(panel => {
         panel.style.display = "none";
     });
+
     document.getElementById(id).style.display = "block";
 }
 
@@ -447,98 +556,155 @@ function openSurprise() {
     showPanel("surprisePanel");
 }
 
-function openGame() {
-    showPanel("gamePanel");
-    currentStage = 0;
-    locked = false;
-
-    document.getElementById("gameArea").classList.remove("hidden");
-    document.getElementById("finalMessage").style.display = "none";
-
-    renderStage();
+function openPets() {
+    showPanel("petPanel");
 }
 
-function renderStage() {
-    const stage = stages[currentStage];
+// سیستم بازی حیوانات
 
-    document.getElementById("stageInfo").innerHTML =
-        "مرحله " + (currentStage + 1) + " از ۵";
+let hearts = 0;
+const requiredHearts = 6;
 
-    document.getElementById("question").textContent = stage.question;
+const messages = {
+    feed: [
+        "کوکی و موچی دارن با خوشحالی غذاشون رو می‌خورن! 😋",
+        "وای چقدر گرسنه بودن! 🦴",
+        "یکی دیگه هم برای کوچولوها! 💗"
+    ],
 
-    document.getElementById("feedback").textContent = "";
+    love: [
+        "موچی داره خرخر می‌کنه و کوکی دم تکون می‌ده! 🥹",
+        "چه نوازش قشنگی! 💕",
+        "کوچولوها عاشق محبتتن!"
+    ],
 
-    const options = document.getElementById("options");
-    options.innerHTML = "";
+    play: [
+        "کوکی داره دنبال توپ می‌دوه! ⚽",
+        "موچی نخ رو گرفته و ول نمی‌کنه! 🧶",
+        "وای چقدر خوش می‌گذرونن! 😂"
+    ]
+};
 
-    stage.options.forEach((option,index) => {
-        const button = document.createElement("button");
-        button.className = "option";
-        button.textContent = option;
+let messageIndex = 0;
 
-        button.onclick = () => checkAnswer(index,button);
-
-        options.appendChild(button);
-    });
-
-    updateSentence();
-    updateProgress();
+function openPets() {
+    showPanel("petPanel");
 }
 
-function checkAnswer(index,button) {
-    if (locked) return;
+function interact(type) {
 
-    const feedback = document.getElementById("feedback");
+    if (hearts >= requiredHearts) {
+        document.getElementById("petMessage").textContent =
+            "کوچولوها دیگه از خوشحالی روی ابرها هستن! ☁️💗";
+        return;
+    }
 
-    if (index === stages[currentStage].answer) {
+    hearts++;
 
-        locked = true;
-        button.classList.add("correct");
+    document.getElementById("heartCount").textContent =
+        convertNumber(hearts);
 
-        feedback.textContent = "آفرین! یه تکه از جمله آزاد شد 💗";
+    document.getElementById("progressFill").style.width =
+        (hearts / requiredHearts * 100) + "%";
 
-        advanceTimer = setTimeout(() => {
-            currentStage++;
+    document.getElementById("petMessage").textContent =
+        messages[type][messageIndex % messages[type].length];
 
-            if (currentStage >= stages.length) {
-                finishGame();
-            } else {
-                locked = false;
-                renderStage();
-            }
-        }, 1100);
+    messageIndex++;
 
+    if (type === "feed") {
+        showSpeech("dog","ممنونممم! 😋");
+        showSpeech("cat","میووو! 🥰");
+        document.getElementById("dogFace").textContent = "🐶";
+        document.getElementById("catFace").textContent = "😻";
+    }
+
+    if (type === "love") {
+        showSpeech("dog","دوستت دارم! 💗");
+        showSpeech("cat","خررررر! 💜");
+        document.getElementById("dogFace").textContent = "🥰";
+        document.getElementById("catFace").textContent = "😽";
+    }
+
+    if (type === "play") {
+        showSpeech("dog","بیا بدویم! 🐾");
+        showSpeech("cat","بیا بازی کنیم! 🧶");
+        document.getElementById("dogFace").textContent = "🐕";
+        document.getElementById("catFace").textContent = "😸";
+    }
+
+    createHearts();
+
+    if (hearts >= requiredHearts) {
+        setTimeout(unlockFinal,700);
     } else {
-        button.classList.add("wrong");
-        feedback.textContent = "نههه! دوباره امتحان کن 😁";
+        document.getElementById("statusText").textContent =
+            "فقط " + convertNumber(requiredHearts - hearts) +
+            " قلب دیگه تا سورپرایز نهایی مونده!";
     }
 }
 
-function updateSentence() {
-    const words = document.querySelectorAll(".word");
+function petReaction(pet) {
 
-    words.forEach((word,index) => {
-        word.classList.remove("active","completed");
+    if (pet === "dog") {
+        showSpeech("dog","ووف ووف! عاشقتم! 🐶");
+        document.getElementById("dogFace").textContent = "🥹";
+    } else {
+        showSpeech("cat","میووو! نازم کن! 🐱");
+        document.getElementById("catFace").textContent = "😻";
+    }
 
-        if (index < currentStage) {
-            word.classList.add("completed");
-        } else if (index === currentStage) {
-            word.classList.add("active");
-        }
-    });
+    createHearts();
 }
 
-function updateProgress() {
-    const bars = document.querySelectorAll("#progress span");
+function showSpeech(pet,text) {
+    const speech = document.getElementById(pet + "Speech");
 
-    bars.forEach((bar,index) => {
-        bar.classList.toggle("done",index < currentStage);
-    });
+    speech.textContent = text;
+    speech.classList.add("show");
+
+    setTimeout(() => {
+        speech.classList.remove("show");
+    },1800);
 }
 
-function finishGame() {
-    document.getElementById("gameArea").classList.add("hidden");
-    document.getElementById("finalMessage").style.display = "block";
+function createHearts() {
+
+    const heartsList = ["💗","💕","💖","✨","💜"];
+
+    for (let i=0;i<5;i++) {
+        const heart = document.createElement("div");
+
+        heart.className = "floating-heart";
+        heart.textContent =
+            heartsList[Math.floor(Math.random()*heartsList.length)];
+
+        heart.style.left = Math.random()*90 + "%";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(),2000);
+    }
+}
+
+function unlockFinal() {
+
+    document.getElementById("statusText").textContent =
+        "تو بهترین دوست دنیایی! 💗";
+
+    document.getElementById("petMessage").textContent =
+        "کوچولوها یه هدیه مخصوص برات دارن! 🥹";
+
+    document.getElementById("finalReveal").style.display = "block";
+
+    document.getElementById("dogFace").textContent = "🥰";
+    document.getElementById("catFace").textContent = "😻";
+
+    createHearts();
+}
+
+function convertNumber(number) {
+    return number.toLocaleString("fa-IR");
 }
 
 </script>
