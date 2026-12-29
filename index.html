@@ -4,285 +4,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>HBD🎂</title>
+<title>Birthday Gift 💗</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
     font-family: 'Vazirmatn', sans-serif;
-    background:
-        radial-gradient(circle at 15% 15%, #fbcfe8 0, transparent 35%),
-        radial-gradient(circle at 85% 85%, #c4b5fd 0, transparent 35%),
-        linear-gradient(135deg, #fce7f3, #ede9fe, #fbcfe8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 15px;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#f9c5e5,#d8b8ff,#b9a2ff);
+    color: #51245f;
     overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
 }
 
 .container {
     width: 100%;
-    max-width: 650px;
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 18px;
     text-align: center;
 }
 
 h1 {
-    color: #a855a5;
-    font-size: 30px;
-    margin-bottom: 10px;
+    font-size: clamp(25px,5vw,38px);
+    margin-bottom: 12px;
 }
 
 .subtitle {
-    color: #9d5a91;
-    margin-bottom: 35px;
-    font-size: 14px;
+    color: #80518b;
+    margin-bottom: 30px;
 }
 
 .gift-box {
-    background: rgba(255,255,255,.55);
-    border: 2px solid rgba(255,255,255,.8);
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 25px;
+    background: rgba(255,255,255,.4);
+    border: 2px solid rgba(255,255,255,.6);
     border-radius: 30px;
-    padding: 35px 20px;
-    box-shadow: 0 15px 50px rgba(168,85,247,.15);
-    backdrop-filter: blur(15px);
-}
-
-.gift-icon {
-    font-size: 85px;
-    margin-bottom: 20px;
-    animation: float 3s infinite ease-in-out;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    box-shadow: 0 15px 40px #8e58a633;
 }
 
 .envelopes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 12px;
 }
 
 .envelope {
-    border: none;
-    border-radius: 20px;
-    padding: 20px 8px;
-    background: linear-gradient(145deg,#f9a8d4,#c4b5fd);
-    cursor: pointer;
+    background: linear-gradient(145deg,#fff0fa,#e9d4ff);
+    border-radius: 18px;
+    padding: 22px 8px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #733b86;
     transition: .3s;
-    color: white;
-    font-family: inherit;
-    box-shadow: 0 7px 18px rgba(168,85,247,.2);
+    box-shadow: 0 6px 15px #8d5ba322;
 }
 
 .envelope:hover {
-    transform: translateY(-7px) scale(1.03);
+    transform: translateY(-8px) scale(1.03);
 }
 
 .envelope .emoji {
-    display: block;
     font-size: 38px;
-    margin-bottom: 10px;
 }
 
-.envelope span:last-child {
+.envelope strong {
     font-size: 13px;
-    font-weight: 700;
 }
 
-.content {
+.panel {
     display: none;
-    margin-top: 25px;
-    background: white;
-    padding: 25px 18px;
-    border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(168,85,247,.12);
+    max-width: 600px;
+    margin: 25px auto;
+    background: rgba(255,255,255,.85);
+    padding: 25px 20px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px #8e58a633;
     animation: appear .4s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from {opacity:0; transform:translateY(15px);}
+    to {opacity:1; transform:translateY(0);}
 }
 
-.content h2 {
-    color: #a855a5;
-    margin-bottom: 12px;
-}
-
-.content p {
-    color: #8b5a83;
-    line-height: 2;
-}
-
-.close {
-    border: none;
-    background: #f3e8ff;
-    color: #9333a5;
-    padding: 9px 22px;
+.back-btn {
+    background: #e9c9f5;
+    color: #693b7c;
+    padding: 9px 18px;
     border-radius: 20px;
-    margin-top: 20px;
-    cursor: pointer;
-    font-family: inherit;
+    margin-bottom: 20px;
 }
 
-/* MUSIC PLAYER */
-
-.player {
-    background: linear-gradient(145deg,#fdf2f8,#f5f3ff);
-    border-radius: 20px;
-    padding: 20px 15px;
-    margin-top: 15px;
-}
-
-.music-cover {
-    width: 125px;
-    height: 125px;
-    margin: 0 auto 15px;
+.play-btn {
+    background: linear-gradient(135deg,#c66ee6,#ed8bc6);
+    color: white;
+    padding: 12px 25px;
     border-radius: 25px;
-    background: linear-gradient(135deg,#ec4899,#8b5cf6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 55px;
-    box-shadow: 0 8px 20px #c084fc66;
-}
-
-.song-title {
-    color: #9333a5;
-    font-size: 20px;
     font-weight: 800;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px #c66ee655;
 }
 
-.song-artist {
-    color: #a78bba;
-    font-size: 13px;
-    margin: 5px 0 15px;
+.letter {
+    line-height: 2.2;
+    font-size: 15px;
+}
+
+.game-title {
+    font-size: 25px;
+    margin-bottom: 10px;
 }
 
 .progress {
-    width: 100%;
-    accent-color: #d946ef;
-    cursor: pointer;
-}
-
-.time {
     display: flex;
-    justify-content: space-between;
     direction: ltr;
-    color: #a78bba;
-    font-size: 11px;
-    margin-top: 5px;
+    gap: 6px;
+    margin: 22px 0;
 }
 
-.controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    margin: 18px 0;
+.progress span {
+    flex: 1;
+    height: 8px;
+    background: #ead9f2;
+    border-radius: 10px;
 }
 
-.controls button {
-    border: none;
-    cursor: pointer;
-    background: #e9d5ff;
-    color: #9333a5;
-    border-radius: 50%;
-    width: 43px;
-    height: 43px;
-    font-size: 19px;
-}
-
-.controls .play {
-    width: 58px;
-    height: 58px;
-    background: linear-gradient(135deg,#ec4899,#a855f7);
-    color: white;
-    font-size: 23px;
-}
-
-.song-count {
-    color: #a78bba;
-    font-size: 12px;
-    margin-top: 5px;
+.progress span.done {
+    background: #c16be0;
 }
 
 .sentence {
-    background: white;
-    border: 1px solid #f0abfc;
-    padding: 16px 8px;
-    border-radius: 15px;
-    margin-top: 15px;
     direction: ltr;
-    color: #c084fc;
-    font-size: 17px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 22px 0;
+}
+
+.word {
+    background: #f0e2f7;
+    color: #a17aa9;
+    border-radius: 12px;
+    padding: 9px 12px;
     font-weight: 800;
-    line-height: 2;
+    font-size: 13px;
+    min-width: 55px;
 }
 
-.sentence span {
-    display: inline-block;
-    margin: 0 3px;
-    opacity: .25;
-    transition: .4s;
+.word.active {
+    background: #d78be7;
+    color: white;
 }
 
-.sentence span.active {
-    opacity: 1;
-    color: #db2777;
-    transform: scale(1.08);
+.word.completed {
+    background: #b96ed4;
+    color: white;
+}
+
+.question {
+    font-weight: 800;
+    font-size: 17px;
+    margin: 22px 0;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.option {
+    padding: 14px 8px;
+    background: #f6e8fa;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    color: #663b78;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.option:hover {
+    background: #ead0f5;
+    transform: scale(1.02);
+}
+
+.option.correct {
+    background: #d5f3df;
+    border-color: #75c995;
+}
+
+.option.wrong {
+    background: #ffe0e8;
+    border-color: #e99aaa;
+}
+
+.feedback {
+    min-height: 28px;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 .final-message {
-    font-size: 22px;
-    color: #db2777;
-    font-weight: 800;
-    margin-top: 18px;
-    animation: appear .5s ease;
+    display: none;
+    animation: appear .8s ease;
 }
 
-.heart {
-    display: inline-block;
-    animation: heartbeat 1s infinite;
+.final-message h2 {
+    direction: ltr;
+    color: #c34ba8;
+    font-size: clamp(25px,6vw,40px);
+    margin: 20px 0;
 }
 
-@keyframes heartbeat {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.25); }
+.final-message p {
+    line-height: 2.2;
 }
 
-.footer {
-    margin-top: 20px;
-    color: #a855a5;
+.hidden {
+    display: none !important;
+}
+
+#confetti {
+    font-size: 35px;
+    margin: 15px;
+}
+
+footer {
+    margin-top: 35px;
     font-size: 12px;
+    color: #80518b;
 }
 
-@media(max-width:450px) {
-    h1 { font-size: 24px; }
-    .gift-box { padding: 25px 12px; }
-    .envelopes { gap: 7px; }
-    .envelope { padding: 16px 5px; }
-    .envelope .emoji { font-size: 30px; }
-    .envelope span:last-child { font-size: 11px; }
-    .sentence { font-size: 15px; }
+@media(max-width:500px) {
+    .gift-box {padding: 15px;}
+    .envelopes {gap: 7px;}
+    .envelope {min-height: 110px;padding: 12px 4px;}
+    .envelope .emoji {font-size: 30px;}
+    .envelope strong {font-size: 11px;}
+    .panel {padding: 22px 14px;}
 }
 </style>
 </head>
@@ -291,480 +272,273 @@ h1 {
 
 <div class="container">
 
-    <h1>یه سورپرایز کوچولو برات دارم 💗</h1>
-    <p class="subtitle">
-        سه تا پاکت منتظرن تا بازشون کنی...
-    </p>
+    <h1>یه جعبه کوچولو برای تو 🎁</h1>
+    <p class="subtitle">سه تا پاکت داخلش هست... هر کدوم یه سورپرایز دارن 💗</p>
 
-    <div class="gift-box">
-
-        <div class="gift-icon">🎁</div>
-
+    <div class="gift-box" id="giftBox">
         <div class="envelopes">
 
             <button class="envelope" onclick="openLetter()">
                 <span class="emoji">💌</span>
-                <span>یه نامه</span>
+                <strong>نامه من</strong>
             </button>
 
-            <button class="envelope" onclick="openMusic()">
-                <span class="emoji">🎵</span>
-                <span>یه آهنگ</span>
+            <button class="envelope" onclick="openGame()">
+                <span class="emoji">🎮</span>
+                <strong>یه بازی خاص</strong>
             </button>
 
             <button class="envelope" onclick="openSurprise()">
                 <span class="emoji">🎀</span>
-                <span>یه سورپرایز</span>
+                <strong>سورپرایز آخر</strong>
             </button>
 
         </div>
+    </div>
 
-        <!-- LETTER -->
+    <!-- نامه -->
+    <div class="panel" id="letterPanel">
+        <button class="back-btn" onclick="backHome()">برگشت ↩</button>
+        <div class="letter">
+            <h2>یه نامه برای تو 💗</h2>
+            <br>
+            یه چیزی برات آماده کردم که امیدوارم خوشت بیاد.
+            <br>
+            این پاکت فقط شروع ماجراست...
+            <br>
+            <br>
+            <button class="play-btn"
+                onclick="window.open('https://mahdiyar-design.github.io/HBD/','_blank')">
+                باز کردن نامه 💌
+            </button>
+        </div>
+    </div>
 
-        <div class="content" id="letter">
+    <!-- بازی -->
+    <div class="panel" id="gamePanel">
 
-            <h2>یه نامه مخصوص تو 💌</h2>
+        <button class="back-btn" onclick="backHome()">برگشت ↩</button>
 
+        <div id="gameArea">
+
+            <h2 class="game-title">Complete My Sentence 💗</h2>
+            <p>۵ مرحله رو رد کن تا جمله مخفی کامل بشه!</p>
+
+            <div class="sentence" id="sentence">
+                <span class="word active">YOU'RE</span>
+                <span class="word">MY</span>
+                <span class="word">FAVORITE</span>
+                <span class="word">PERSON</span>
+            </div>
+
+            <div class="progress" id="progress">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div id="stageInfo"></div>
+
+            <div class="question" id="question"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+        </div>
+
+        <div class="final-message" id="finalMessage">
+            <div id="confetti">🎉💗🎉</div>
+            <h2>You're My Favorite Person</h2>
             <p>
-                این پاکت یه چیزی برات داره...
+                تبریک می‌گم! بالاخره جمله کامل شد! 🥹
                 <br>
-                امیدوارم لبخند بیاد روی لبت 💗
+                از بین تمام آدم‌های این دنیا،
+                خوشحالم که تو رو شناختم.
+                <br>
+                امیدوارم همیشه لبخند روی لبت باشه.
+                <br>
+                <strong>Happy Birthday! 🎂💗</strong>
             </p>
-
-            <button class="close" onclick="goToLetter()">
-                باز کردن نامه
-            </button>
-
-        </div>
-
-        <!-- MUSIC -->
-
-        <div class="content" id="music">
-
-            <h2>سه آهنگ، یه جمله 💗</h2>
-
-            <p>
-                به ترتیب گوش بده تا جمله کامل بشه...
-            </p>
-
-            <div class="player">
-
-                <div class="music-cover">🎧</div>
-
-                <div class="song-title" id="songTitle">
-                    نیلوفر آبی
-                </div>
-
-                <div class="song-artist" id="songArtist">
-                    رضا پیشرو
-                </div>
-
-                <audio id="audio" preload="metadata"></audio>
-
-                <input
-                    type="range"
-                    class="progress"
-                    id="progress"
-                    value="0"
-                    min="0"
-                    max="100"
-                >
-
-                <div class="time">
-                    <span id="currentTime">0:00</span>
-                    <span id="duration">0:00</span>
-                </div>
-
-                <div class="controls">
-
-                    <button onclick="previousSong()" aria-label="آهنگ قبلی">
-                        ⏮
-                    </button>
-
-                    <button
-                        class="play"
-                        id="playBtn"
-                        onclick="togglePlay()"
-                        aria-label="پخش یا توقف"
-                    >
-                        ▶
-                    </button>
-
-                    <button onclick="nextSong()" aria-label="آهنگ بعدی">
-                        ⏭
-                    </button>
-
-                </div>
-
-                <div class="song-count" id="songCount">
-                    آهنگ ۱ از ۳
-                </div>
-
-            </div>
-
-            <div class="sentence">
-                <span id="word1">You're</span>
-                <span id="word2">My</span>
-                <span id="word3">Favorite Person</span>
-            </div>
-
-            <div id="finalMessage"></div>
-
-            <button class="close" onclick="closeContents()">
-                بستن
-            </button>
-
-        </div>
-
-        <!-- SURPRISE -->
-
-        <div class="content" id="surprise">
-
-            <h2>یه چیزی مونده... 🎀</h2>
-
-            <p style="font-size:20px;font-weight:700;color:#db2777">
-                کادوی بعدی در تهران تحویل داده می‌شود 😁💗
-            </p>
-
-            <div style="font-size:45px;margin-top:15px">
-                🎁🌸
-            </div>
-
-            <button class="close" onclick="closeContents()">
-                بستن
-            </button>
-
+            <button class="play-btn" onclick="backHome()">برگشت به جعبه 🎁</button>
         </div>
 
     </div>
 
-    <p class="footer">
-        Made with love <span class="heart">💗</span>
-    </p>
+    <!-- سورپرایز -->
+    <div class="panel" id="surprisePanel">
+        <button class="back-btn" onclick="backHome()">برگشت ↩</button>
+        <h2>یه سورپرایز دیگه مونده! 🎀</h2>
+        <br>
+        <p class="letter">
+            کادوی بعدی در تهران تحویل داده می‌شه 😁🎁
+            <br>
+            پس فعلاً باید منتظر بمونی!
+        </p>
+        <div style="font-size:50px;margin-top:20px">🎁💗</div>
+    </div>
+
+    <footer>Made with love 💗</footer>
 
 </div>
 
 <script>
 
-// SONGS
-
-const songs = [
+const stages = [
     {
-        title: "نیلوفر آبی",
-        artist: "رضا پیشرو",
-        file: "niloufar-abi.mp3"
+        word: "YOU'RE",
+        question: "کدوم قلب رو انتخاب می‌کنی؟ 💗",
+        options: ["💜 قلب بنفش","💗 قلب صورتی","💙 قلب آبی","❤️ قلب قرمز"],
+        answer: 1
     },
     {
-        title: "اراده کن",
-        artist: "آرتا",
-        file: "erade-kon.mp3"
+        word: "MY",
+        question: "کدوم یکی از اینا با بقیه فرق داره؟ 👀",
+        options: ["🌸","🌸","🌺","🌸"],
+        answer: 2
     },
     {
-        title: "اعتیاد",
-        artist: "طاهاس",
-        file: "eteyad.mp3"
+        word: "FAVORITE",
+        question: "اگه قرار باشه یه آرزو کنی، کدوم رو انتخاب می‌کنی؟ ✨",
+        options: ["یه روز پر از خنده","یه روز بارونی","یه سفر هیجان‌انگیز","همه‌شون!"],
+        answer: 3
+    },
+    {
+        word: "PERSON",
+        question: "آخرین مرحله! کدوم گزینه خاص‌تره؟ 🥰",
+        options: ["تو","تو","تو","همه جواب‌ها!"],
+        answer: 3
+    },
+    {
+        word: "💗",
+        question: "حالا فقط یه انتخاب مونده... آماده‌ای؟",
+        options: ["بزن بریم! 🎁","صددرصد! 💗","آرههه! 😍","همیشه آماده‌ام!"],
+        answer: 0
     }
 ];
 
-let currentSong = 0;
-let hasStarted = false;
+let currentStage = 0;
+let locked = false;
+let advanceTimer;
 
-const audio = document.getElementById("audio");
-const playBtn = document.getElementById("playBtn");
-const progress = document.getElementById("progress");
-
-// HIDE ALL CONTENTS
-
-function hideContents() {
-
-    document.querySelectorAll(".content").forEach(el => {
-        el.style.display = "none";
+function hidePanels() {
+    document.querySelectorAll(".panel").forEach(panel => {
+        panel.style.display = "none";
     });
-
+    document.getElementById("giftBox").style.display = "block";
 }
 
-// CLOSE
-
-function closeContents() {
-
-    hideContents();
-
-    audio.pause();
-
-    playBtn.innerHTML = "▶";
-
+function backHome() {
+    clearTimeout(advanceTimer);
+    hidePanels();
 }
 
-// LETTER
+function showPanel(id) {
+    document.getElementById("giftBox").style.display = "none";
+    document.querySelectorAll(".panel").forEach(panel => {
+        panel.style.display = "none";
+    });
+    document.getElementById(id).style.display = "block";
+}
 
 function openLetter() {
-
-    closeContents();
-
-    document.getElementById("letter").style.display = "block";
-
+    showPanel("letterPanel");
 }
-
-function goToLetter() {
-
-    window.location.href =
-        "https://mahdiyar-design.github.io/HBD/";
-
-}
-
-// MUSIC
-
-function openMusic() {
-
-    hideContents();
-
-    document.getElementById("music").style.display = "block";
-
-    if (!hasStarted) {
-        loadSong(0);
-        hasStarted = true;
-    }
-
-}
-
-function loadSong(index) {
-
-    currentSong = index;
-
-    const song = songs[index];
-
-    audio.pause();
-
-    audio.src = song.file;
-
-    audio.load();
-
-    document.getElementById("songTitle").innerText =
-        song.title;
-
-    document.getElementById("songArtist").innerText =
-        song.artist;
-
-    document.getElementById("songCount").innerText =
-        "آهنگ " + (index + 1) + " از " + songs.length;
-
-    playBtn.innerHTML = "▶";
-
-    progress.value = 0;
-
-    document.getElementById("currentTime").innerText = "0:00";
-
-    document.getElementById("duration").innerText = "0:00";
-
-    document.getElementById("finalMessage").innerHTML = "";
-
-    updateSentence();
-
-}
-
-// PLAY / PAUSE
-
-function togglePlay() {
-
-    if (audio.paused) {
-
-        audio.play().then(() => {
-
-            playBtn.innerHTML = "❚❚";
-
-        }).catch(() => {
-
-            alert(
-                "فایل آهنگ پیدا نشد یا قابل پخش نیست. اسم فایل‌ها و فرمت MP3 را بررسی کن."
-            );
-
-            playBtn.innerHTML = "▶";
-
-        });
-
-    } else {
-
-        audio.pause();
-
-        playBtn.innerHTML = "▶";
-
-    }
-
-}
-
-// NEXT SONG
-
-function nextSong() {
-
-    if (currentSong < songs.length - 1) {
-
-        loadSong(currentSong + 1);
-
-    } else {
-
-        loadSong(0);
-
-    }
-
-    audio.play().then(() => {
-
-        playBtn.innerHTML = "❚❚";
-
-    }).catch(() => {
-
-        playBtn.innerHTML = "▶";
-
-    });
-
-}
-
-// PREVIOUS SONG
-
-function previousSong() {
-
-    if (currentSong > 0) {
-
-        loadSong(currentSong - 1);
-
-    } else {
-
-        loadSong(songs.length - 1);
-
-    }
-
-    audio.play().then(() => {
-
-        playBtn.innerHTML = "❚❚";
-
-    }).catch(() => {
-
-        playBtn.innerHTML = "▶";
-
-    });
-
-}
-
-// SENTENCE
-
-function updateSentence() {
-
-    document.querySelectorAll(".sentence span").forEach(el => {
-
-        el.classList.remove("active");
-
-    });
-
-    for (let i = 0; i <= currentSong; i++) {
-
-        document
-            .getElementById("word" + (i + 1))
-            .classList.add("active");
-
-    }
-
-}
-
-// TIME FORMAT
-
-function formatTime(seconds) {
-
-    if (!isFinite(seconds)) return "0:00";
-
-    const min = Math.floor(seconds / 60);
-
-    const sec = Math.floor(seconds % 60);
-
-    return min + ":" + String(sec).padStart(2, "0");
-
-}
-
-// PROGRESS
-
-audio.addEventListener("timeupdate", () => {
-
-    if (audio.duration) {
-
-        progress.value =
-            (audio.currentTime / audio.duration) * 100;
-
-    }
-
-    document.getElementById("currentTime").innerText =
-        formatTime(audio.currentTime);
-
-});
-
-// DURATION
-
-audio.addEventListener("loadedmetadata", () => {
-
-    document.getElementById("duration").innerText =
-        formatTime(audio.duration);
-
-});
-
-// SEEK
-
-progress.addEventListener("input", () => {
-
-    if (audio.duration) {
-
-        audio.currentTime =
-            (progress.value / 100) * audio.duration;
-
-    }
-
-});
-
-// PLAY STATE
-
-audio.addEventListener("play", () => {
-
-    playBtn.innerHTML = "❚❚";
-
-});
-
-audio.addEventListener("pause", () => {
-
-    playBtn.innerHTML = "▶";
-
-});
-
-// SONG ENDED
-
-audio.addEventListener("ended", () => {
-
-    if (currentSong < songs.length - 1) {
-
-        nextSong();
-
-    } else {
-
-        playBtn.innerHTML = "▶";
-
-        document.getElementById("finalMessage").innerHTML = `
-            <div class="final-message">
-                You're My Favorite Person
-                <br>
-                <span class="heart">💗🥹</span>
-                <br>
-                همیشه بخند!
-            </div>
-        `;
-
-    }
-
-});
-
-// SURPRISE
 
 function openSurprise() {
+    showPanel("surprisePanel");
+}
 
-    closeContents();
+function openGame() {
+    showPanel("gamePanel");
+    currentStage = 0;
+    locked = false;
 
-    document.getElementById("surprise").style.display =
-        "block";
+    document.getElementById("gameArea").classList.remove("hidden");
+    document.getElementById("finalMessage").style.display = "none";
 
+    renderStage();
+}
+
+function renderStage() {
+    const stage = stages[currentStage];
+
+    document.getElementById("stageInfo").innerHTML =
+        "مرحله " + (currentStage + 1) + " از ۵";
+
+    document.getElementById("question").textContent = stage.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    stage.options.forEach((option,index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index,button);
+
+        options.appendChild(button);
+    });
+
+    updateSentence();
+    updateProgress();
+}
+
+function checkAnswer(index,button) {
+    if (locked) return;
+
+    const feedback = document.getElementById("feedback");
+
+    if (index === stages[currentStage].answer) {
+
+        locked = true;
+        button.classList.add("correct");
+
+        feedback.textContent = "آفرین! یه تکه از جمله آزاد شد 💗";
+
+        advanceTimer = setTimeout(() => {
+            currentStage++;
+
+            if (currentStage >= stages.length) {
+                finishGame();
+            } else {
+                locked = false;
+                renderStage();
+            }
+        }, 1100);
+
+    } else {
+        button.classList.add("wrong");
+        feedback.textContent = "نههه! دوباره امتحان کن 😁";
+    }
+}
+
+function updateSentence() {
+    const words = document.querySelectorAll(".word");
+
+    words.forEach((word,index) => {
+        word.classList.remove("active","completed");
+
+        if (index < currentStage) {
+            word.classList.add("completed");
+        } else if (index === currentStage) {
+            word.classList.add("active");
+        }
+    });
+}
+
+function updateProgress() {
+    const bars = document.querySelectorAll("#progress span");
+
+    bars.forEach((bar,index) => {
+        bar.classList.toggle("done",index < currentStage);
+    });
+}
+
+function finishGame() {
+    document.getElementById("gameArea").classList.add("hidden");
+    document.getElementById("finalMessage").style.display = "block";
 }
 
 </script>
